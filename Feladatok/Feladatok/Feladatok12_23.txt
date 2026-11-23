@@ -15,7 +15,7 @@ Movie samurai = new Movie() {Name = "samurai", Length = 89, Directo = kurosawa};
 Movie alien = new Movie() {Name = "alien", Length = 117, Directo = scott};
 Movie runner = new Movie() {Name = "runner", Length = 117, Directo = scott};
 
-Hozz létre egy 'Movies' listát, ami filmeket tartalmaz, és add hozzá az előbbi 5 filmet.
+Hozz létre egy 'Movies' listát, ami filmeket tartalmaz, és add hozzá az előbbi 5 film et.
 
 
 13. Feladat:
