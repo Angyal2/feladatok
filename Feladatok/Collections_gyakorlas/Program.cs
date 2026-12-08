@@ -247,7 +247,7 @@ namespace Collections_gyakorlas
             Gyumolcs eper = new Gyumolcs("eper", 0.2,"piros",30);
             Gyumolcs áfonya = new Gyumolcs("áfonya",0.1,"kek",20);
             #endregion
-
+            
             #region Negyedik feladat - dictionary kiírás
 
             Dictionary<string, Gyumolcs> kedvencGyumolcs = new Dictionary<string, Gyumolcs>()
@@ -263,12 +263,89 @@ namespace Collections_gyakorlas
                 Írd ki, hogy 'jános'-nak mi a kedvenc gyümölcse (a nevét)
                 Változtasd meg 'jános' kedvenc gyümölcsét szilva-ra
              */
+            foreach (KeyValuePair<string, Gyumolcs> kpv in kedvencGyumolcs) {
+                string nev = kpv.Key;
+                Gyumolcs kedvencGYumolcs = kpv.Value;
 
+                Console.WriteLine($"{nev} kedvenc gyumolcse {kedvencGYumolcs.Nev}");
+            }
+
+            Gyumolcs janosGyumolcse = kedvencGyumolcs["jános"];
+            kedvencGyumolcs["jános"] = szilva;//megvaltoztatjuk janos kedvenc gyumlcset szilvara 
             /*
                 Írd ki azoknak az embereknek a nevét, kedvenc gyümölcsének nevét és súlyát, akiknek a kedvenc gyümölcse 0.5 súly fölött van
                 Írd ki, hogy mi 'géza a kedvenc gyümölcse (neve és súlya)
                 Vedd fel 'ödön'-t a dictionary-be és legyen a kedvencs gyümölcse az alma
              */
+            foreach (KeyValuePair<string, Gyumolcs> kpv in kedvencGyumolcs)
+            {
+                string nev = kpv.Key;
+                Gyumolcs kedvencGYumolcs = kpv.Value;
+
+                if (kedvencGYumolcs.Suly > 0.5) 
+                {
+                    Console.WriteLine($"{nev} kedvenc gyumolcse a {kedvencGYumolcs.Nev} és a sulya: {kedvencGYumolcs.Suly}");
+                }
+                
+            }
+            Console.WriteLine($"Géza kedvenc gyumolcse a {kedvencGyumolcs["géza"].Nev} és a sulya: {kedvencGyumolcs["géza"].Suly}");
+            //NEGYEDIK kiegészítés:
+
+
+            /*
+
+            * Írd ki azon emberek nevét , kedvenc gyümölcsének nevét, színét és árát
+
+            * akik kedvenc gyümölcse 'piros' ÉS az ára 90 fölött van
+
+            */
+            foreach (KeyValuePair<string, Gyumolcs> kpv in kedvencGyumolcs)
+            {
+                string nev = kpv.Key;
+                Gyumolcs kedvencGYumolcs = kpv.Value;
+                if (kedvencGYumolcs.Ar > 90 && kedvencGYumolcs.Szin == "piros") 
+                { 
+                Console.WriteLine($"{nev} kedvenc gyumolcse {kedvencGYumolcs.Nev} és az ára {kedvencGYumolcs.Ar} és a szine {kedvencGYumolcs.Szin}");
+                }
+            }
+
+            /* !!!!! Az egészet egy for/foreach ciklussal oldd meg:
+
+            * 
+
+            * Azok az emberek, akiknek a kedvenc gyümölcse 'piros':
+
+            *  - írd ki az ember nevét és a gyümölcs nevét és színét és súlyát
+
+            * Azok az emberek, akinek a kedvenc gyümölcse 'zöld'
+
+            *  - ha a gyümölcs súlya 0.5 alatt van: 
+
+            *      -  írd ki az ember nevét és a gyümölcs nevét és színét és súlyát
+
+            *  - ha a gyümölcs súlya 0.5 felett van: 
+
+            *      -  írd ki az ember nevét és a gyümölcs nevét és színét és árát
+
+            */
+            foreach (KeyValuePair<string, Gyumolcs> kpv in kedvencGyumolcs)
+            {
+                string nev = kpv.Key;
+                Gyumolcs kedvencGYumolcs = kpv.Value;
+                if (kedvencGYumolcs.Ar > 90 && kedvencGYumolcs.Szin == "piros")
+                {
+                    Console.WriteLine($"{nev} kedvenc gyumolcse {kedvencGYumolcs.Nev} és az ára {kedvencGYumolcs.Ar} és a szine {kedvencGYumolcs.Szin}");
+                }
+                if(kedvencGYumolcs.Szin == "zöld")
+                {
+                    if (kedvencGYumolcs.Suly > 0.5)
+                    {
+                        Console.WriteLine($"{nev} kedvenc gyumolcsene a {kedvencGYumolcs.Nev}, Szine {kedvencGYumolcs.Szin}, Ára {kedvencGYumolcs.Ar}");
+                    }
+                    else { Console.WriteLine($"{nev} kedvenc gyumolcsene a {kedvencGYumolcs.Nev}, Szine {kedvencGYumolcs.Szin}, Ára {kedvencGYumolcs.Ar}, suly {kedvencGYumolcs.Suly}"); }
+                }
+            }
+
 
             #endregion
 
