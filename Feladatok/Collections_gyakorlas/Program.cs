@@ -1,4 +1,6 @@
-﻿namespace Collections_gyakorlas
+﻿using System;
+
+namespace Collections_gyakorlas
 {
     internal class Program
     {
@@ -168,24 +170,82 @@
             Gyumolcs dinnye = new Gyumolcs("dinnye", 1.0, "zöld", 1000);
             
 
-            gyumolcsok.Insert(dinnye);
-            Console.WriteLine($"A 4-es indexen van a: {gyumolcsok[4]}");
+            gyumolcsok.Insert(gyumolcsok.Count-2, dinnye);
+            Console.WriteLine($"A 4-es indexen van a: {gyumolcsok[4].Nev}");
             /*
-             * Hozz létre egy új gyümölcsöt
-             * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
-             * Helyezd be a listában az utolsó helyre
-             * Írd ki, mi van a 0 indexű helyen a listában
-             */
+              * Hozz létre egy új gyümölcsöt
+              * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
+              * Helyezd be a listában az utolsó helyre
+              * Írd ki, mi van a 0 indexű helyen a listában
+              * */
+            Gyumolcs marakuja = new Gyumolcs("marakuja", 1.0, "sárga", 500);
+            bool vanbenne = gyumolcsok.Contains( marakuja );
+            gyumolcsok.Insert(gyumolcsok.Count - 1, marakuja);
+            
+            Console.WriteLine($"A 4-es indexen van a: {gyumolcsok[0].Nev}");
+            /* 
 
+            * Helyezd be az utolsó helyre a banánt (hogy 2 banán legyena listában)
+            * Írd ki, hogy mi a banán indexe
+            */
+
+            gyumolcsok.Insert(gyumolcsok.Count - 1, banan);
+
+            gyumolcsok.IndexOf( banan );
+            //IndexOf
+
+
+            /* 
+            * Írd ki a listában lévő gyümölcsök nevét
+            * Töröld ki a banánt a listából
+            * Írd ki a listában lévő gyümölcsök nevét
+            */
+            //Remove
+            Console.WriteLine("A Gyumolcsok a banan kitorlese elott:");
+            for (int i = 0; i < gyumolcsok.Count; i++)
+            {
+                Console.WriteLine($"{gyumolcsok[i].Nev}");
+            }           
+            gyumolcsok.Remove( banan );
+
+            Console.WriteLine( "A gyumolcsok a banan torlese utan:" );
+            for (int i = 0; i < gyumolcsok.Count; i++)
+            {
+                Console.WriteLine(gyumolcsok[i].Nev);
+            }
+            
+            /* 
+            * Add hozzá a banánt a listához
+            * Írd ki a listában lévő gyümölcsök nevét
+            * Töröld ki az utolsó indexen lévő gyümölcsöt a listából
+            * Írd ki a listában lévő gyümölcsök nevét
+            */
+            //RemoveAt
+            gyumolcsok.Add( banan );
+
+            Console.WriteLine("A gyumolcsok a banan ismet hozzaadasa utan:");
+            for (int i = 0; i < gyumolcsok.Count; i++)
+            {
+                Console.WriteLine(gyumolcsok[i].Nev);
+            }
+
+            gyumolcsok.RemoveAt(gyumolcsok.Count-1);
+
+            Console.WriteLine("A gyumolcsok az utolso indexen levo gyumolcs torlese utan:");
+            for (int i = 0; i < gyumolcsok.Count; i++)
+            {
+                Console.WriteLine(gyumolcsok[i].Nev);
+            }
             /*
-             * Hozz létre 2 új gyümölcsöt, hozz létre egy új listát és helyezd bele a 2  gyümölcsöt.
-             * Nézd meg mindkét listában, hogy benne van-e az 'alma' - az újban benne kell lennie, a régiben nem
-             * Helyezd az új listát a régi végére
-             * Írd ki, mi van a az utolsó és utolsó előtti indexű helyen a régi listában
-             * 
-             * Helyezd az új listát a régi listába megint, de most úgy, hogy a 2-es indexről kezdődve illeszd be
-             */
-
+            * Hozz létre 2 új gyümölcsöt, hozz létre egy új listát és helyezd bele a 2  gyümölcsöt.
+            * Nézd meg mindkét listában, hogy benne van-e az 'alma' - az újban benne kell lennie, a régiben nem
+            * Helyezd az új listát a régi végére
+            * Írd ki, mi van a az utolsó és utolsó előtti indexű helyen a régi listában
+            * 
+            * Helyezd az új listát a régi listába megint, de most úgy, hogy a 2-es indexről kezdődve illeszd be
+            */
+            Gyumolcs eper = new Gyumolcs("eper", 0.2,"piros",30);
+            Gyumolcs áfonya = new Gyumolcs("áfonya",0.1,"kek",20);
             #endregion
 
             #region Negyedik feladat - dictionary kiírás
