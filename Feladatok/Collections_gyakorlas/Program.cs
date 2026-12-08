@@ -44,11 +44,35 @@
                 Írd ki minden gyümölcs súlyát a gyumolcsok listából
                 Keresd meg a legkonnyebb gyumolcsot és írd ki a nevét és súlyát
              */
+            double suly = gyumolcsok[1].Suly;
+            double sulymegegy = 0;
+            string neve= "";
+            for (int i = 0; i < gyumolcsok.Count; i++)
+            {
+                
+                Console.WriteLine(gyumolcsok[i].Suly);
+                if (suly >= gyumolcsok[i].Suly ) { sulymegegy = gyumolcsok[i].Suly;  }
+                suly = gyumolcsok[i].Suly;
+                neve = gyumolcsok[i].Nev;
+            }
+            Console.WriteLine($" × A legkisseb sulyu gyuolcs a: {neve} ");
+
 
             /*
                 Írd ki minden gyümölcs nevét és árát a gyumolcsok listából 
                 Keresd meg a legolcsóbb gyumolcsot és írd ki a nevét és az árát
              */
+            double ar= gyumolcsok[1].Ar;
+            double armegegy = 0;
+            for (int i = 0; i < gyumolcsok.Count; i++)
+            {
+
+                Console.WriteLine($" × {gyumolcsok[i].Nev}-nek az ára: {gyumolcsok[i].Ar}");
+                if (ar <= gyumolcsok[i].Ar) { armegegy = gyumolcsok[i].Ar;  }
+                ar = gyumolcsok[i].Ar;
+                neve = gyumolcsok[i].Nev;
+            }
+            Console.WriteLine($" × A legolcsobb gyumolcs a {neve} és {ar}-ba kerül.");
 
             /*
                 Írd ki minden gyümölcs nevét és árát a gyumolcsok listából
@@ -70,17 +94,65 @@
              * Írd ki a gyümölcsök átlag súlyát
              */
 
+            int gyumolcsokSzama = gyumolcsok.Count;
+            double osszSuly = 0;
+            foreach (Gyumolcs gy in gyumolcsok) 
+            {
+                osszSuly += gy.Suly;
+            }
+            double atlagSuly = osszSuly / gyumolcsokSzama;
+            Console.WriteLine($"A gyumolcsok átlag sulya: {atlagSuly}");
+            Console.WriteLine($"A gyumolcsok átlag sulya: {Math.Round(atlagSuly, 2)}");
+
+
             /*
              * Írd ki a gyümölcsök átlag árát
              */
+
+            
+            double osszAr = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                osszAr += gy.Ar;
+            }
+            double atlagAr = osszAr / gyumolcsokSzama;
+            Console.WriteLine($"A gyumolcsok átlag ára: {atlagAr}");
+            Console.WriteLine($"A gyumolcsok átlag ára: {Math.Round(atlagAr, 2)}");
+
 
             /*
              * Írd ki a piros gyümölcsök átlag árát
              */
 
+            osszAr = 0;
+            
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                if (gy.Szin == "piros")
+                    osszAr += gy.Ar;
+            }
+            atlagAr = osszAr / gyumolcsokSzama;
+            Console.WriteLine($"A piros gyumolcsok átlag ára: {atlagAr}");
+            Console.WriteLine($"A piros gyumolcsok átlag ára: {Math.Round(atlagAr, 2)}");
+
+
+
             /*
              * Írd ki azon gyümölcsök átlag súlyát, amik 1.0 súly alatt vannak
              */
+
+            
+            osszSuly = 0;
+            foreach (Gyumolcs gy in gyumolcsok)
+            {
+                if (gy.Suly > 1.0)
+                {
+                    osszSuly += gy.Suly;
+                }
+            }
+            atlagSuly = osszSuly / gyumolcsokSzama;
+            Console.WriteLine($"A gyumolcsok átlag sulya: {atlagSuly}");
+            Console.WriteLine($"A gyumolcsok átlag sulya: {Math.Round(atlagSuly, 2)}");
 
             #endregion
 
@@ -93,6 +165,11 @@
              * Írd ki, mi van a 4-es indexű helyen a listában
              */
 
+            Gyumolcs dinnye = new Gyumolcs("dinnye", 1.0, "zöld", 1000);
+            
+
+            gyumolcsok.Insert(dinnye);
+            Console.WriteLine($"A 4-es indexen van a: {gyumolcsok[4]}");
             /*
              * Hozz létre egy új gyümölcsöt
              * Nézd meg, hogy benne van-e a gyümölcs listában - még nem szabad benne lennie
